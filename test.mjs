@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';
+const source=readFileSync(new URL('./index.html',import.meta.url),'utf8').split('<script>')[1].split('// BEGIN UI')[0];
+const c=vm.createContext({});vm.runInContext(source,c);const f=s=>vm.runInContext(s,c);
+test('WARM short-ton conversion and scenario multiplication',()=>{assert.ok(Math.abs(f("WARM_FACTORS.find(f=>f.id==='steel-can-mix').factor")-3030/907.18474)<1e-12);assert.ok(Math.abs(f("calcScenario([{factorId:'steel-can-mix',amount:100,label:''}]).total")-303000/907.18474)<1e-8)});
+test('custom activity with documented unit and source',()=>assert.equal(f("calcScenario([{factorId:'custom',amount:'10',custom:'.4',label:'Electricity',unit:'kWh',source:'Illustrative factor'}]).total"),4));
+test('invalid inputs rejected',()=>{assert.throws(()=>f("calcScenario([{factorId:'steel-can-mix',amount:-1,label:''}])"));assert.throws(()=>f("calcScenario([{factorId:'custom',amount:20,custom:'',label:'x',unit:'kg',source:'test'}])"));assert.throws(()=>f("calcScenario([{factorId:'custom',amount:20,custom:1,label:'x',unit:'kg',source:''}])"))});
+test('compares per functional unit and handles zero baseline',()=>{const r=f('compareScenarios({total:120},{total:100},2,1)');assert.equal(r.A,60);assert.equal(r.B,100);assert.ok(Math.abs(r.change-66.66666666666667)<1e-8);assert.equal(f('compareScenarios({total:0},{total:1},1,1).change'),null);assert.throws(()=>f('compareScenarios({total:10},{total:1},0,1)'))});
