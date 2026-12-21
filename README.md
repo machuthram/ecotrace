@@ -28,6 +28,12 @@ For manufacturing operations and regions not covered by this subset, supply your
 
 This screening prototype is not a certified LCA, EPD, ISO 14040/14044 study or verified PCF. It does not evaluate functional equivalence or uncertainty.
 
+Additional reading: *A practice-based framework for defining functional units in comparative life cycle assessments of materials*, Journal of Industrial Ecology 26 (2022), 718–730, [DOI](https://doi.org/10.1111/jiec.13218). Informs the comparison basis, not the numerical emission factors.
+
+## Privacy and reproducibility
+
+Only synthetic demonstration inputs and explicitly attributed public factors are included. Never commit private datasets, university lab material, credentials or personal exports. The repository uses an explicit four-file allowlist in .gitignore to reduce accidental data commits. Review any new path before allowing it (Git ignores are not a security boundary). Use input files locally; the app makes no network requests and retains no inputs after reload.
+
 ## Development
 
 The application is a self-contained HTML file. `node --test test.mjs` (Node.js 18+) runs numerical tests without dependencies. Its CSP blocks network connections; the source link opens only when clicked.
